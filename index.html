@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SummitNextLevelDesk — Multi-chair live step-grid</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root { --bg:#0d1117; --panel:#161b22; --accent:#58a6ff; --text:#e6edf3; --muted:#8b949e; --grid:#21262d; --active:#238636; --on:#1f6feb; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; padding:12px; max-width:1200px; margin:0 auto; }
+#tap-overlay { position:fixed; inset:0; background:rgba(0,0,0,.9); display:flex; align-items:center; justify-content:center; flex-direction:column; z-index:100; font-size:1.5rem; cursor:pointer; text-align:center; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
+h1 { margin:0; font-size:1.5rem; color:var(--accent); }
+#status { color:var(--muted); font-size:.9rem; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--panel); padding:12px; border-radius:8px; margin-bottom:12px; }
+label { display:flex; align-items:center; gap:6px; font-size:.9rem; }
+input, select, button { background:#21262d; color:var(--text); border:1px solid #30363d; border-radius:4px; padding:6px 10px; font-size:.9rem; }
+button { cursor:pointer; background:var(--accent); color:#000; font-weight:600; border:none; }
+button.secondary { background:#21262d; color:var(--text); border:1px solid #30363d; }
+button:hover { opacity:.9; }
+#playhead-wrap { height:8px; background:#21262d; border-radius:4px; margin:8px 0; overflow:hidden; }
+#playhead { height:100%; width:0%; background:var(--accent); }
+.chair { background:var(--panel); border-radius:8px; padding:12px; margin-bottom:12px; }
+.chair h3 { margin:0 0 8px; font-size:1rem; display:flex; justify-content:space-between; align-items:center; }
+.grid { display:grid; grid-template-columns:repeat(16,1fr); gap:3px; }
+.step { aspect-ratio:1; background:var(--grid); border-radius:3px; cursor:pointer; border:1px solid #30363d; }
+.step.on { background:var(--active); }
+.step.playhead-mark { outline:2px solid var(--accent); }
+.recipes { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.recipes button { font-size:.8rem; padding:4px 8px; }
+#midi-status { font-size:.85rem; color:var(--muted); }
+.keys { display:flex; gap:2px; margin-top:8px; justify-content:center; }
+.key { flex:1; max-width:40px; height:70px; background:#21262d; border-radius:4px 4px 0 0; border:1px solid #30363d; cursor:pointer; }
+.key.black { background:#000; height:45px; margin:0 -6px; z-index:1; }
+#punch { font-size:.85rem; color:var(--muted); margin-top:16px; line-height:1.4; }
+.missing { color:#f85149; font-weight:bold; }
+</style>
+</head>
+<body>
+<div id="tap-overlay">Tap to start audio<br><small style="font-size:.8rem;margin-top:8px">iOS: silent switch mutes Web Audio</small></div>
+<header>
+  <h1>SummitNextLevelDesk</h1>
+  <div id="status">Tap to start · loading samples...</div>
+</header>
+<section class="controls">
+  <label>BPM <input id="bpm" type="number" min="60" max="180" value="92"></label>
+  <label>Key <select id="key">
+    <option value="0">C</option><option value="1">C#</option><option value="2">D</option>
+    <option value="3">D#</option><option value="4">E</option><option value="5">F</option>
+    <option value="7">G</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+  </select></label>
+  <label>Chords <input id="chords" value="Am F C G" style="width:160px"></label>
+  <label>Bars <select id="bars"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></label>
+  <button id="play">Play</button>
+  <button id="stop">Stop</button>
+  <button id="export-wav" class="secondary">Export WAV (folded)</button>
+  <button id="export-tail" class="secondary">Export WAV (with tail)</button>
+  <button id="export-midi" class="secondary">Export MIDI</button>
+  <button id="midi-btn" class="secondary">Enable MIDI</button> <span id="midi-status">off</span>
+</section>
+<div id="playhead-wrap"><div id="playhead"></div></div>
+<section id="grids"></section>
+<div id="on-screen-keys">
+  <div style="font-size:.85rem;color:var(--muted);margin-bottom:4px">On-screen keys (fallback only — hardware MIDI preferred)</div>
+  <div id="keys" class="keys"></div>
+</div>
+<div id="punch">True next-level Summit. Live mutable state. Lookahead AudioContext clock. Exact folded-tail 48 kHz 24-bit stereo WAV + multi-track MIDI. Chord-aware multi-sample (±4 max). Pinned samples. Free.</div>
+<script src="app.js"></script>
+</body>
+</html>
